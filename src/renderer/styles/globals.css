@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-0 text-gray-800 font-sans antialiased;
+  }
+
+  /* Only the top titlebar area should be draggable, not the whole body */
+  button, input, select, textarea, a, label {
+    -webkit-app-region: no-drag;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-surface-3/60 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-hover text-white font-medium px-5 py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-surface-1 text-gray-700 font-medium px-5 py-2.5 rounded-xl transition-all border border-surface-3 hover:border-accent/30 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply bg-white border border-surface-3 rounded-xl px-4 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-4/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
